@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="cinema">
+        <xs:complexType>
+            <xs:sequence>
+
+                <!-- Liste des films -->
+                <xs:element name="films">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="film" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="titre"
+                                                    type="xs:string"/>
+                                        <xs:element name="duree"
+                                                    type="xs:positiveInteger"/>
+                                    </xs:sequence>
+
+                                    <xs:attribute name="id"
+                                                  type="xs:ID"
+                                                  use="required"/>
+                                    <xs:attribute name="genre"
+                                                  type="xs:string"
+                                                  use="required"/>
+                                    <xs:attribute name="enSalle"
+                                                  type="xs:boolean"
+                                                  use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- Liste des spectateurs -->
+                <xs:element name="spectateurs">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="spectateur"
+                                        maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="nom"
+                                                    type="xs:string"/>
+                                        <xs:element name="email"
+                                                    type="xs:string"/>
+                                    </xs:sequence>
+
+                                    <xs:attribute name="id"
+                                                  type="xs:ID"
+                                                  use="required"/>
+                                    <xs:attribute name="actif"
+                                                  type="xs:boolean"
+                                                  use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- Liste des séances -->
+                <xs:element name="seances">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="seance"
+                                        maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="prix"
+                                                    type="xs:decimal"/>
+                                        <xs:element name="date"
+                                                    type="xs:date"/>
+                                        <xs:element name="heure"
+                                                    type="xs:time"/>
+                                    </xs:sequence>
+
+                                    <xs:attribute name="id"
+                                                  type="xs:ID"
+                                                  use="required"/>
+                                    <xs:attribute name="filmId"
+                                                  type="xs:IDREF"
+                                                  use="required"/>
+                                    <xs:attribute name="salle"
+                                                  type="xs:string"
+                                                  use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
